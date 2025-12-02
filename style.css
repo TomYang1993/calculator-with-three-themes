@@ -1,0 +1,323 @@
+:root {
+  /* Theme 1 (Default) */
+  --main-bg: hsl(222, 26%, 31%);
+  --toggle-bg: hsl(223, 31%, 20%);
+  --screen-bg: hsl(224, 36%, 15%);
+
+  --key-bg-primary: hsl(225, 21%, 49%);
+  --key-bg-primary-hover: hsl(225, 21%, 65%);
+  --key-shadow-primary: hsl(224, 28%, 35%);
+
+  --key-bg-secondary: hsl(6, 63%, 50%);
+  --key-bg-secondary-hover: hsl(6, 63%, 65%);
+  --key-shadow-secondary: hsl(6, 70%, 34%);
+
+  --key-bg-tertiary: hsl(30, 25%, 89%);
+  --key-bg-tertiary-hover: hsl(0, 0%, 100%);
+  --key-shadow-tertiary: hsl(28, 16%, 65%);
+
+  --text-primary: hsl(221, 14%, 31%);
+  --text-secondary: hsl(0, 0%, 100%);
+  --text-tertiary: hsl(0, 0%, 100%);
+  /* For secondary keys */
+  --text-header: hsl(0, 0%, 100%);
+}
+
+[data-theme="2"] {
+  --main-bg: hsl(0, 0%, 90%);
+  --toggle-bg: hsl(0, 5%, 81%);
+  --screen-bg: hsl(0, 0%, 93%);
+
+  --key-bg-primary: hsl(185, 42%, 37%);
+  --key-bg-primary-hover: hsl(185, 42%, 57%);
+  --key-shadow-primary: hsl(185, 58%, 25%);
+
+  --key-bg-secondary: hsl(25, 98%, 40%);
+  --key-bg-secondary-hover: hsl(25, 98%, 60%);
+  --key-shadow-secondary: hsl(25, 99%, 27%);
+
+  --key-bg-tertiary: hsl(45, 7%, 89%);
+  --key-bg-tertiary-hover: hsl(0, 0%, 100%);
+  --key-shadow-tertiary: hsl(35, 11%, 61%);
+
+  --text-primary: hsl(60, 10%, 19%);
+  --text-secondary: hsl(0, 0%, 100%);
+  --text-tertiary: hsl(0, 0%, 100%);
+  --text-header: hsl(60, 10%, 19%);
+}
+
+[data-theme="3"] {
+  --main-bg: hsl(268, 75%, 9%);
+  --toggle-bg: hsl(268, 71%, 12%);
+  --screen-bg: hsl(268, 71%, 12%);
+
+  --key-bg-primary: hsl(281, 89%, 26%);
+  --key-bg-primary-hover: hsl(281, 89%, 46%);
+  --key-shadow-primary: hsl(285, 91%, 52%);
+
+  --key-bg-secondary: hsl(176, 100%, 44%);
+  --key-bg-secondary-hover: hsl(176, 100%, 64%);
+  --key-shadow-secondary: hsl(177, 92%, 70%);
+
+  --key-bg-tertiary: hsl(268, 47%, 21%);
+  --key-bg-tertiary-hover: hsl(268, 47%, 41%);
+  --key-shadow-tertiary: hsl(290, 70%, 36%);
+
+  --text-primary: hsl(52, 100%, 62%);
+  --text-secondary: hsl(198, 20%, 13%);
+  /* For secondary keys */
+  --text-tertiary: hsl(52, 100%, 62%);
+  --text-header: hsl(52, 100%, 62%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'League Spartan', sans-serif;
+}
+
+body {
+  background-color: var(--main-bg);
+  color: var(--text-header);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  transition: background-color 0.3s;
+}
+
+.calculator-app {
+  width: 100%;
+  min-width: 540px;
+  padding: 1.5rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+
+.theme-label {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.3rem;
+}
+
+.toggle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.toggle-numbers {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 0.3rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.75rem;
+}
+
+.toggle-switch {
+  background-color: var(--toggle-bg);
+  border-radius: 1rem;
+  width: 4.5rem;
+  height: 1.6rem;
+  position: relative;
+  cursor: pointer;
+  padding: 0.3rem;
+}
+
+.toggle-thumb {
+  background-color: var(--key-bg-secondary);
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0.3rem;
+  transition: left 0.3s, background-color 0.3s;
+}
+
+/* Toggle positions */
+[data-theme="1"] .toggle-thumb {
+  left: 0.3rem;
+}
+
+[data-theme="2"] .toggle-thumb {
+  left: 1.75rem;
+}
+
+[data-theme="3"] .toggle-thumb {
+  left: 3.2rem;
+}
+
+.screen {
+  background-color: var(--screen-bg);
+  border-radius: 0.6rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: right;
+  height: 8rem;
+  /* Fixed height to prevent jitter */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Align to bottom for stability */
+  gap: 0.5rem;
+  /* Consistent gap between operands */
+  word-wrap: break-word;
+  word-break: break-all;
+  overflow: hidden;
+  /* Prevent width expansion */
+  width: 100%;
+}
+
+.previous-operand,
+.current-operand {
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.previous-operand {
+  color: var(--text-header);
+  opacity: 0.7;
+  font-size: 1rem;
+  min-height: 1.2rem;
+  /* Ensure it takes space even if empty */
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.current-operand {
+  color: var(--text-header);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.keypad {
+  background-color: var(--toggle-bg);
+  border-radius: 0.6rem;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  /* Reduced gap for mobile */
+}
+
+.key {
+  background-color: var(--key-bg-tertiary);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 0.3rem;
+  /* Slightly smaller radius */
+  padding: 1rem 0.5rem;
+  /* Adjusted padding */
+  font-size: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--key-shadow-tertiary);
+  transition: filter 0.1s, transform 0.1s;
+}
+
+.key:hover {
+  background-color: var(--key-bg-tertiary-hover);
+}
+
+.key:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--key-shadow-tertiary);
+}
+
+.del-key:hover,
+.reset-key:hover {
+  background-color: var(--key-bg-primary-hover);
+}
+
+.del-key,
+.reset-key {
+  background-color: var(--key-bg-primary);
+  color: var(--text-secondary);
+  /* White text for theme 1 & 2 */
+  box-shadow: 0 4px 0 var(--key-shadow-primary);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+}
+
+.del-key:active,
+.reset-key:active {
+  box-shadow: 0 2px 0 var(--key-shadow-primary);
+}
+
+.equal-key:hover {
+  background-color: var(--key-bg-secondary-hover);
+}
+
+.equal-key {
+  background-color: var(--key-bg-secondary);
+  color: var(--text-tertiary);
+  /* White for theme 1 & 2, dark for 3 */
+  box-shadow: 0 4px 0 var(--key-shadow-secondary);
+  font-size: 1.25rem;
+}
+
+.equal-key:active {
+  box-shadow: 0 2px 0 var(--key-shadow-secondary);
+}
+
+.span-two {
+  grid-column: span 2;
+}
+
+/* Theme 3 specific text color overrides */
+[data-theme="3"] .del-key,
+[data-theme="3"] .reset-key {
+  color: white;
+}
+
+[data-theme="3"] .equal-key {
+  color: hsl(198, 20%, 13%);
+}
+
+[data-theme="3"] .key {
+  color: hsl(52, 100%, 62%);
+}
+
+/* Attribution */
+.attribution {
+  margin-top: 1rem;
+  color: var(--text-header);
+  font-size: 11px;
+  text-align: center;
+}
+
+.attribution a {
+  color: var(--key-bg-secondary);
+}
+
+@media (min-width: 500px) {
+  .keypad {
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+
+  .key {
+    border-radius: 0.6rem;
+  }
+}
